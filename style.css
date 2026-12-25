@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box; /* padding stays inside the width */
+}
+
+body {
+  margin: 0;
+  background: #111318;
+  color: #eee;
+  font-family: "Geist Pixel", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto; /* centres the column */
+  padding: 24px;
+}
+
+section {
+  margin-top: 64px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  background: #111318;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 12px;
+}
+
+button {
+  margin-top: 12px;
+  padding: 8px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+h1 {
+  font-family: "Sixtyfour", monospace;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 7vw, 2.75rem); /* shrinks on phones */
+  animation: crt 0.6s ease-in-out infinite alternate; /* there and back */
+}
+
+/* SCAN = scanline gaps, BLED = how much the pixels smear */
+@keyframes crt {
+  from { font-variation-settings: "BLED" 0,  "SCAN" -30; }
+  to   { font-variation-settings: "BLED" 40, "SCAN" 10; }
+}
+
+/* stop the buzz for people who turned motion off */
+@media (prefers-reduced-motion: reduce) {
+  h1 { animation: none; }
+}
+
+pre {
+  font-family: inherit; /* pre is monospace by default */
+}
